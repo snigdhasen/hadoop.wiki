@@ -17,10 +17,31 @@ We will need the following software and hardware as prerequisite to perform the 
 
 This step is very self-explanatory, as a first step we need to install Ubuntu or any other flavor of Linux you have chosen in both the nodes (Laptop/Desktop - will be referred as nodes from hereon). You can also install a lighter version of Ubuntu - Lubuntu if you are using old hardware where you are having difficulty installing Ubuntu. 
 
-In my case I was using an old laptop of mine as the slave node and I had to install Lubuntu and it worked without any issues.
+In my case I was using an old laptop of mine as the slave node and I had to install [Lubuntu](https://lubuntu.net/downloads/) and it worked without any issues.
 
-## Step 02: Configuring IP address in the nodes.
+## Step 02: Configuring hostnames.
 
-Once OS is installed as a next step we should set the IPs of both the nodes in the /etc/hosts files. Please remember we have to do this steps in both then nodes.
+Once OS is installed as a next step we should set the hostname for both the nodes. In my case I named the nodes as -
+* masternode
+* slave
 
+command: `sudo vi /etc/hostname`
+
+Reboot of the node is required after the hostname is updated.
+
+** This step is optional if you have already put the hostnames during OS installation
+
+## Step 03: Configuring IP address in the hosts file of the nodes.
+
+Next we need to add the IPs of masternode and slavenode in the /ect/hosts file in both the nodes. 
+**Command**: `sudo vi /etc/hosts`
+
+In my case I added :-
+`192.168.1.4		masternode` 
+`192.168.1.23	slave`
+ 
+Comment out all other entries you have in the hosts file in both the nodes.
+**Command** to see the IP of the node: `ip addr show`
+
+**_To be continued_**
 
