@@ -5,7 +5,7 @@ A Multi Node Cluster in Hadoop contains two or more datanodes in a distributed H
 # Prerequisites
 
 We will need the following software and hardware as prerequisite to perform the activities. 
-* Ubuntu 18.04.3 LTS (Download Link). 
+* Ubuntu 18.04.3 LTS ([Download Link](https://ubuntu.com/download/desktop)). 
 * Hadoop-3.1.3 (Download Link)
 * JAVA 8
 * SSH
