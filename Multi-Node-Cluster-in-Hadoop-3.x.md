@@ -19,6 +19,8 @@ This step is very self-explanatory, as a first step we need to install Ubuntu or
 
 In my case I was using an old laptop of mine as the slave node and I had to install [Lubuntu](https://lubuntu.net/downloads/) and it worked without any issues.
 
+**Please create an admin user in both the nodes preferably with the same username**
+
 ## Step 02: Configuring hostnames.
 
 Once OS is installed as a next step we should set the hostname for both the nodes. In my case I named the nodes as -
@@ -43,5 +45,124 @@ In my case I added :-
 Comment out all other entries you have in the hosts file in both the nodes.
 **Command** to see the IP of the node: `ip addr show`
 
-**_To be continued_**
+## Step 04: Restart the sshd service in both the nodes.
 
+Command: `service sshd restart`
+
+## Step 05: Create the SSH Key in the master node and publish it in the slave node.
+
+For this activity follow the below steps:-
+* Command to generate SSH key in masternode: `ssh-keygen`
+* It will ask for folder location where it will copy the keys, I entered /home/**username**/.ssh/id_rsa
+* It will ask for pass phrase, keep it empty for simplicity.
+* Next copy the newly generated public key to auth file in your users home/.ssh directory. Command: `cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys`
+* Next execute - `ssh localhost` to check if the key is working.
+* Next we need to publish the key to the slave node. Command : `ssh-copy-id -i $HOME/.ssh/id_rsa.pub <username>@slave`
+* First time it will prompt you to enter the password and publish the key.
+* Execute `ssh <username>@slave` again to check if you are able to loging without password. **This is very important. Withouth public key working the slavenode can not be added to the cluster later**
+
+
+## Step 06: Download and install Java
+
+## Step 07: Download the Hadoop 3.1.3 package in all nodes.
+
+Login to each node and download and untar the Hadoop package.
+
+`wget http://apache.cs.utah.edu/hadoop/common/current/hadoop-3.1.3.tar.gz`
+`tar -xzf hadoop-3.1.3.tar.gz`
+
+
+## Step 08: Add the Hadoop and Java paths in the bash file (.bashrc) on all nodes.
+
+Command: `sudo vi .bashrc`
+
+Environment Variables to Set in .bashrc
+
+### HADOOP Variables ###
+export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_231
+export HADOOP_HOME=/usr/local/hadoop
+export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export HADOOP_HDFS_HOME=$HADOOP_HOME
+export HADOOP_YARN_HOME=$HADOOP_HOME
+export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin
+
+
+## Step 09: Set NameNode Location
+Update your ~/hadoop/etc/hadoop/core-site.xml file to set the NameNode location to node-master on port 9000:
+
+## Step 10: Set path for HDFS
+Edit hdfs-site.conf to add the following:
+<configuration>
+    <property>
+            <name>dfs.namenode.name.dir</name>
+            <value>/home/hadoop/data/nameNode</value>
+    </property>
+
+    <property>
+            <name>dfs.datanode.data.dir</name>
+            <value>/usr/local/hadoop/data/dataNode</value>
+    </property>
+
+    <property>
+            <name>dfs.replication</name>
+            <value>1</value>
+    </property>
+</configuration>
+
+## Step 11: Set YARN as Job Scheduler
+Edit the ~/hadoop/etc/hadoop/mapred-site.xml, setting YARN as the default framework for MapReduce operations:
+
+<configuration>
+    <property>
+            <name>mapreduce.framework.name</name>
+            <value>yarn</value>
+    </property>
+    <property>
+            <name>yarn.app.mapreduce.am.env</name>
+            <value>HADOOP_MAPRED_HOME=$HADOOP_HOME</value>
+    </property>
+    <property>
+            <name>mapreduce.map.env</name>
+            <value>HADOOP_MAPRED_HOME=$HADOOP_HOME</value>
+    </property>
+    <property>
+            <name>mapreduce.reduce.env</name>
+            <value>HADOOP_MAPRED_HOME=$HADOOP_HOME</value>
+    </property>
+</configuration>
+
+## Step 12: Configure YARN
+Edit yarn-site.xml, which contains the configuration options for YARN. In the value field for the yarn.resourcemanager.hostname, replace 192.168.1.4 with the IP address of node-master:
+
+`<configuration>
+    <property>
+            <name>yarn.acl.enable</name>
+            <value>0</value>
+    </property>
+    <property>
+            <name>yarn.resourcemanager.hostname</name>
+            <value>192.168.1.4</value>
+    </property>
+
+    <property>
+            <name>yarn.nodemanager.aux-services</name>
+            <value>mapreduce_shuffle</value>
+    </property>
+</configuration>`
+
+## Step 13: Configure Workers
+The file workers is used by startup scripts to start required daemons on all nodes. Edit ~/hadoop/etc/hadoop/workers to include both of the nodes:
+
+
+## Step 14: Update the JAVA_HOME in /usr/local/hadoop/etc/hadoop/hadoop-env.sh
+
+## Step 15: Format HDFS
+Command: `hdfs namenode -format`
+
+## Step 16: Start and Stop HDFS
+
+## Step 17: Put and Get Data to HDFS
+
+**_To be continued_**
