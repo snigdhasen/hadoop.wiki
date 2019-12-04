@@ -78,19 +78,11 @@ Command: `sudo vi .bashrc`
 
 Environment Variables to Set in .bashrc
 
-### HADOOP Variables ###
-export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_231
-export HADOOP_HOME=/usr/local/hadoop
-export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
-export HADOOP_MAPRED_HOME=$HADOOP_HOME
-export HADOOP_COMMON_HOME=$HADOOP_HOME
-export HADOOP_HDFS_HOME=$HADOOP_HOME
-export HADOOP_YARN_HOME=$HADOOP_HOME
-export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin
-
+![image](https://user-images.githubusercontent.com/53963317/70157468-a62f7b80-16db-11ea-8479-dd8d95dfed17.png)
 
 ## Step 09: Set NameNode Location
 Update your ~/hadoop/etc/hadoop/core-site.xml file to set the NameNode location to node-master on port 9000:
+![image](https://user-images.githubusercontent.com/53963317/70157991-7fbe1000-16dc-11ea-8ae0-a841ae9383cd.png)
 
 ## Step 10: Set path for HDFS
 Edit hdfs-site.conf to add the following:
