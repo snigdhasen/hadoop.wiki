@@ -6,7 +6,7 @@ A Multi Node Cluster in Hadoop contains two or more datanodes in a distributed H
 
 We will need the following software and hardware as prerequisite to perform the activities. 
 * Ubuntu 18.04.3 LTS ([Download Link](https://ubuntu.com/download/desktop)). 
-* Hadoop-3.1.3 (Download Link)
+* Hadoop-3.1.3 ([Download Link](http://apache.cs.utah.edu/hadoop/common/current/hadoop-3.1.3.tar.gz))
 * JAVA 8
 * SSH
 * At least 2 laptop/desktop connected by LAN/Wi-Fi
@@ -35,7 +35,7 @@ Reboot of the node is required after the hostname is updated.
 
 ## Step 03: Configuring IP address in the hosts file of the nodes.
 
-Next we need to add the IPs of masternode and slavenode in the /ect/hosts file in both the nodes. 
+Next we need to add the IPs of masternode and slavenode in the /etc/hosts file in both the nodes. 
 **Command**: `sudo vi /etc/hosts`
 
 In my case I added :-
@@ -86,63 +86,65 @@ Update your ~/hadoop/etc/hadoop/core-site.xml file to set the NameNode location 
 
 ## Step 10: Set path for HDFS
 Edit hdfs-site.conf to add the following:
-<configuration>
-    <property>
+
+    <configuration>
+        <property>
             <name>dfs.namenode.name.dir</name>
             <value>/home/hadoop/data/nameNode</value>
-    </property>
+        </property>
 
-    <property>
+        <property>
             <name>dfs.datanode.data.dir</name>
             <value>/usr/local/hadoop/data/dataNode</value>
-    </property>
+        </property>
 
-    <property>
+        <property>
             <name>dfs.replication</name>
             <value>1</value>
-    </property>
-</configuration>
+        </property>
+    </configuration>
+
 
 ## Step 11: Set YARN as Job Scheduler
 Edit the ~/hadoop/etc/hadoop/mapred-site.xml, setting YARN as the default framework for MapReduce operations:
 
-<configuration>
-    <property>
+    <configuration>
+        <property>
             <name>mapreduce.framework.name</name>
             <value>yarn</value>
-    </property>
-    <property>
+        </property>
+        <property>
             <name>yarn.app.mapreduce.am.env</name>
             <value>HADOOP_MAPRED_HOME=$HADOOP_HOME</value>
-    </property>
-    <property>
+        </property>
+        <property>
             <name>mapreduce.map.env</name>
             <value>HADOOP_MAPRED_HOME=$HADOOP_HOME</value>
-    </property>
-    <property>
+        </property>
+        <property>
             <name>mapreduce.reduce.env</name>
             <value>HADOOP_MAPRED_HOME=$HADOOP_HOME</value>
-    </property>
-</configuration>
+        </property>
+    </configuration>
 
 ## Step 12: Configure YARN
 Edit yarn-site.xml, which contains the configuration options for YARN. In the value field for the yarn.resourcemanager.hostname, replace 192.168.1.4 with the IP address of node-master:
 
-`<configuration>
-    <property>
+    <configuration>
+        <property>
             <name>yarn.acl.enable</name>
             <value>0</value>
-    </property>
-    <property>
+        </property>
+        <property>
             <name>yarn.resourcemanager.hostname</name>
             <value>192.168.1.4</value>
-    </property>
+        </property>
 
-    <property>
+        <property>
             <name>yarn.nodemanager.aux-services</name>
             <value>mapreduce_shuffle</value>
-    </property>
-</configuration>`
+        </property>
+    </configuration>`
 
 ## Step 13: Configure Workers
 The file workers is used by startup scripts to start required daemons on all nodes. Edit ~/hadoop/etc/hadoop/workers to include both of the nodes:
