@@ -65,6 +65,8 @@ For this activity follow the below steps:-
 
 ## Step 06: Download and install Java
 
+Download and install Open JDK 8 and set the JAVA_HOME path in your .bashrc file of the user under which you are installing hadoop.
+
 ## Step 07: Download the Hadoop 3.1.3 package in all nodes.
 
 Login to each node and download and untar the Hadoop package.
